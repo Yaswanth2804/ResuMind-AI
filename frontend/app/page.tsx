@@ -144,7 +144,7 @@ export default function Home() {
       {/* Header */}
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-          Resume<span className="text-brand-600">AI</span>
+          ResuMind <span className="text-brand-600">AI</span>
         </h1>
         <p className="mt-1 text-sm text-gray-500">
           ATS-optimized resume analysis &amp; generation

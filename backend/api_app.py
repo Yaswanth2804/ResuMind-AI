@@ -65,7 +65,7 @@ CORS_ORIGINS = os.getenv(
 # ── App setup ────────────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="ResumeAI API",
+    title="ResuMind AI API",
     version="1.0.0",
     description="Analyze resumes against job descriptions and generate tailored PDFs",
 )
@@ -172,6 +172,16 @@ async def analyze(
     except HTTPException:
         shutil.rmtree(job_dir, ignore_errors=True)
         raise
+    except ValueError as exc:
+        shutil.rmtree(job_dir, ignore_errors=True)
+        log.info("[%s] Resume could not be analyzed: %s", job_id, exc)
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "We could not extract readable text from this PDF. "
+                "Please upload a text-based PDF (not a scanned image)."
+            ),
+        ) from exc
     except Exception:
         shutil.rmtree(job_dir, ignore_errors=True)
         # Log the real cause; return something that leaks neither stack nor paths.
